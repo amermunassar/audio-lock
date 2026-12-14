@@ -198,6 +198,10 @@ pub struct Advanced {
     pub lock_master_volume: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub master_percent: Option<u32>,
+    /// The output the master lock was set on. Another device may need a very
+    /// different level, so the lock rests while that one is the default.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub master_device: Option<DeviceId>,
 }
 
 impl Default for Advanced {
@@ -211,6 +215,7 @@ impl Default for Advanced {
             allow_ducking: true,
             lock_master_volume: false,
             master_percent: None,
+            master_device: None,
         }
     }
 }

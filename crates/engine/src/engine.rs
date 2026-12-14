@@ -62,6 +62,8 @@ pub struct Engine {
     pub(crate) switcher_broken: bool,
     /// "Pause mic lock for 1 hour".
     pub(crate) mic_snooze: Option<u64>,
+    /// Who was using a mic when its lock gave up.
+    pub(crate) parked_users: HashMap<DeviceId, Vec<String>>,
     /// Apps whose volume drop is being left alone, and until when.
     pub(crate) ducked: HashMap<String, u64>,
     /// Sessions already handled, so only new ones get the first apply.
@@ -93,6 +95,7 @@ impl Engine {
             flows: Flow::ALL.map(|f| (f, FlowRuntime::default())).into(),
             switcher_broken: false,
             mic_snooze: None,
+            parked_users: HashMap::new(),
             ducked: HashMap::new(),
             known_sessions: Default::default(),
             health: Health::Rebuilding { since: 0, next: 0 },
