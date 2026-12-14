@@ -1,0 +1,11 @@
+[package]
+name = "audiolock-console"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Console prototype: proves the engine against real Windows audio."
+
+[dependencies]
+audiolock-engine.workspace = true
+audiolock-windows.workspace = true
+windows.workspace = true

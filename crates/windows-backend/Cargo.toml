@@ -1,0 +1,11 @@
+[package]
+name = "audiolock-windows"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Windows Core Audio backend for Audio Lock."
+
+[dependencies]
+audiolock-engine.workspace = true
+windows.workspace = true
+windows-core.workspace = true
