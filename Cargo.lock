@@ -21,6 +21,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "audiolock-tray"
+version = "0.1.0"
+dependencies = [
+ "audiolock-engine",
+ "audiolock-windows",
+ "serde",
+ "serde_json",
+ "windows",
+ "windows-core",
+]
+
+[[package]]
 name = "audiolock-windows"
 version = "0.1.0"
 dependencies = [
