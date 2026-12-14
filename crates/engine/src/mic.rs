@@ -391,6 +391,10 @@ impl Engine {
     }
 
     pub(crate) fn check_master(&mut self, quiet: bool) {
+        let guard = self.guards.get(&LockKey::Master);
+        if guard.is_some_and(|g| g.contested()) {
+            return;
+        }
         let advanced = &self.settings.advanced;
         let (Some(saved), Some(device)) = (advanced.master_percent, advanced.master_device.clone())
         else {

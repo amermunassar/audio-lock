@@ -407,6 +407,10 @@ impl Engine {
         go
     }
 
+    pub(crate) fn dirty_now(&mut self) {
+        self.dirty = true;
+    }
+
     pub(crate) fn warning(&self, key: &LockKey) -> Option<String> {
         self.warnings.get(key).cloned()
     }
