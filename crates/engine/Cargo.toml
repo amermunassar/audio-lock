@@ -1,0 +1,17 @@
+[package]
+name = "audiolock-engine"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Audio Lock's lock engine. No Windows code and no UI."
+
+[features]
+# The in-memory audio layer used by tests. Never enabled in shipped binaries.
+fake = []
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+audiolock-engine = { path = ".", features = ["fake"] }
