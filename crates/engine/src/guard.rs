@@ -145,15 +145,27 @@ impl RevertGuard {
         }
     }
 
-    /// The value drifted and the caller wants to put it back.
-    pub fn verdict(&mut self, now: u64, cfg: &GuardConfig) -> Verdict {
-        while self
-            .reverts
-            .front()
-            .is_some_and(|t| now.saturating_sub(*t) >= cfg.window_ms)
-        {
+    fn forget_old(&mut self, now: u64, cfg: &GuardConfig) {
+        let old = |t: &u64| now.saturating_sub(*t) >= cfg.window_ms;
+        while self.reverts.front().is_some_and(old) {
             self.reverts.pop_front();
         }
+    }
+
+    /// A value is about to be set after a device change. Not a fight, but it
+    /// counts toward the same limit. False when the limit is reached.
+    pub fn count_quiet(&mut self, now: u64, cfg: &GuardConfig) -> bool {
+        self.forget_old(now, cfg);
+        let room = self.reverts.len() < cfg.max_reverts;
+        if room {
+            self.reverts.push_back(now);
+        }
+        room
+    }
+
+    /// The value drifted and the caller wants to put it back.
+    pub fn verdict(&mut self, now: u64, cfg: &GuardConfig) -> Verdict {
+        self.forget_old(now, cfg);
         if self.reverts.len() < cfg.max_reverts {
             self.reverts.push_back(now);
             return if self.phase == Phase::Fighting {

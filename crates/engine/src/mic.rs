@@ -146,7 +146,11 @@ impl Engine {
             return;
         }
         let users = self.mic_user_names(device);
-        if !quiet && !self.may_revert(&key, WHAT_MIC, &users, LogKind::Mic) {
+        if quiet {
+            if !self.may_apply(&key) {
+                return;
+            }
+        } else if !self.may_revert(&key, WHAT_MIC, &users, LogKind::Mic) {
             if self.guard(&key).parked() {
                 self.parked_users.insert(device.into(), users);
             }
@@ -412,7 +416,12 @@ impl Engine {
         if !differs(saved, state.level) {
             return;
         }
-        if !quiet && !self.may_revert(&LockKey::Master, WHAT_MASTER, &[], LogKind::Other) {
+        let allowed = if quiet {
+            self.may_apply(&LockKey::Master)
+        } else {
+            self.may_revert(&LockKey::Master, WHAT_MASTER, &[], LogKind::Other)
+        };
+        if !allowed {
             return;
         }
         let done = self.backend.set_level(&device, saved);

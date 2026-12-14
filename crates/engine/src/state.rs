@@ -2,7 +2,7 @@
 
 use serde::Serialize;
 
-use crate::settings::Settings;
+use crate::settings::{DeviceScope, Settings};
 use crate::types::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
@@ -38,6 +38,8 @@ pub struct Snapshot {
     pub mic: FlowView,
     pub mic_level: Option<MicLevelView>,
     pub apps: Vec<AppView>,
+    /// Every app lock, for the settings window.
+    pub rules: Vec<RuleView>,
     pub blocked_today: usize,
     /// The settings file is from a newer version, so changes aren't saved.
     pub read_only: bool,
@@ -91,4 +93,15 @@ pub struct AppView {
     pub running: bool,
     pub mode: LockMode,
     pub warning: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RuleView {
+    pub app: String,
+    pub name: String,
+    pub exe_path: Option<String>,
+    pub volume: f32,
+    pub devices: DeviceScope,
+    pub mode: LockMode,
 }

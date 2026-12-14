@@ -407,6 +407,17 @@ impl Engine {
         go
     }
 
+    /// Permission to set a value without a notice, after a device change. At
+    /// the limit, the normal check decides instead, and may back off.
+    pub(crate) fn may_apply(&mut self, key: &LockKey) -> bool {
+        let (now, cfg) = (self.now.mono, self.guard_config(key));
+        let room = self.guard(key).count_quiet(now, &cfg);
+        if !room {
+            self.changed(key.clone());
+        }
+        room
+    }
+
     pub(crate) fn dirty_now(&mut self) {
         self.dirty = true;
     }
@@ -676,6 +687,7 @@ impl Engine {
             },
             mic_level: if ready { self.mic_view() } else { None },
             apps: if ready { self.app_views() } else { Vec::new() },
+            rules: self.rule_views(),
             blocked_today,
             read_only,
             settings: self.settings.clone(),

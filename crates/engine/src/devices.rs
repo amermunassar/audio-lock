@@ -115,7 +115,8 @@ impl Engine {
             // A different default brings its own saved levels.
             self.apply_mics();
             self.apply_master();
-            self.apply_apps();
+            // Apps on a device that just appeared are new sessions.
+            self.sessions_changed();
         }
     }
 
