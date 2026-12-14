@@ -78,7 +78,13 @@ fn start() -> Result<(), String> {
         .map_err(|e| format!("Can't read settings: {e}"))?;
     let first_run = matches!(status, LoadStatus::FirstRun | LoadStatus::Broken);
 
+    let first_page = match status {
+        LoadStatus::Broken => Page::FirstRunAfterError,
+        _ => Page::FirstRun,
+    };
+
     let app = Arc::new(App {
+        first_page,
         worker: OnceLock::new(),
         windows: OnceLock::new(),
         poster: OnceLock::new(),
@@ -110,7 +116,7 @@ fn start() -> Result<(), String> {
     let _ = app.worker.set(worker);
 
     if first_run {
-        app.show(Page::FirstRun);
+        app.show(first_page);
     }
     tray::run_messages();
     note("stopped");
@@ -142,6 +148,7 @@ fn is_remote() -> bool {
 
 /// Ties the parts together. The cells are filled once, during `start`.
 struct App {
+    first_page: Page,
     worker: OnceLock<Worker>,
     windows: OnceLock<Arc<Windows>>,
     poster: OnceLock<Poster>,
@@ -158,7 +165,7 @@ impl App {
             return;
         };
         match action {
-            Action::OpenFlyout if !self.set_up.load(Ordering::SeqCst) => self.show(Page::FirstRun),
+            Action::OpenFlyout if !self.set_up.load(Ordering::SeqCst) => self.show(self.first_page),
             Action::OpenFlyout => self.show(Page::Flyout),
             Action::OpenActivity => self.show(Page::Activity),
             Action::OpenSettings => self.show(Page::Settings),

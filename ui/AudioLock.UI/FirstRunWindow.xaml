@@ -1,0 +1,40 @@
+<Window x:Class="AudioLock.UI.FirstRunWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Audio Lock" Width="420" MinHeight="360" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14">
+    <StackPanel Margin="24">
+        <TextBlock x:Name="Note" Style="{StaticResource Warning}" Margin="0,0,0,12"
+                   Visibility="Collapsed"
+                   Text="Your settings file couldn't be read. It was kept as settings.broken.json, and Audio Lock is starting fresh."/>
+        <TextBlock Text="Keep your audio the way it is now?" FontSize="20" FontWeight="SemiBold"
+                   TextWrapping="Wrap"/>
+        <TextBlock Text="Speakers / headphones" Style="{StaticResource Quiet}" Margin="0,16,0,0"/>
+        <TextBlock x:Name="OutputName" TextWrapping="Wrap"/>
+        <TextBlock Text="Microphone" Style="{StaticResource Quiet}" Margin="0,12,0,0"/>
+        <TextBlock x:Name="MicName" TextWrapping="Wrap"/>
+
+        <StackPanel x:Name="LevelHint" Margin="0,12,0,0" Visibility="Collapsed">
+            <TextBlock x:Name="LevelText" Style="{StaticResource Warning}"/>
+            <Slider x:Name="LevelSlider" Minimum="0" Maximum="100" SmallChange="1" LargeChange="10"
+                    IsMoveToPointEnabled="True" Margin="0,8,0,0" ValueChanged="OnLevel"
+                    AutomationProperties.Name="Mic level"/>
+        </StackPanel>
+
+        <StackPanel x:Name="Choices" Margin="0,16,0,0" Visibility="Collapsed">
+            <CheckBox x:Name="LockOutput" IsChecked="True" Content="Keep this output device"/>
+            <CheckBox x:Name="LockMic" IsChecked="True" Content="Keep this microphone"/>
+            <CheckBox x:Name="LockLevel" IsChecked="True" Content="Keep this mic level"/>
+        </StackPanel>
+
+        <Button Content="Keep it this way" IsDefault="True" Margin="0,20,0,0"
+                HorizontalAlignment="Stretch" Style="{DynamicResource AccentButtonStyle}"
+                Click="OnKeep"/>
+        <TextBlock x:Name="ChooseLine" HorizontalAlignment="Center" Margin="0,12,0,0">
+            <Hyperlink Click="OnChoose">Choose what to lock</Hyperlink>
+        </TextBlock>
+        <TextBlock Style="{StaticResource Quiet}" Margin="0,16,0,0" TextAlignment="Center"
+                   Text="Audio Lock runs in the tray. Click the padlock to change anything."/>
+    </StackPanel>
+</Window>

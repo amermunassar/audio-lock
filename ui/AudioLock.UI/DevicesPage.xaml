@@ -1,0 +1,35 @@
+<UserControl x:Class="AudioLock.UI.DevicesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:AudioLock.UI">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,16,16">
+            <TextBlock Text="Devices" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBlock Style="{StaticResource Quiet}" Margin="0,0,0,12"
+                       Text="While a device lock is on, the highest device in its list that's connected is the default."/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="24"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <CheckBox x:Name="OutputLocked" Content="Lock the default output" Click="OnLock"/>
+                    <ui:PriorityList x:Name="Output" Margin="0,8,0,0"/>
+                    <CheckBox x:Name="OutputFollows" Content="Use the same device for calls"
+                              Click="OnFollows"/>
+                    <ui:PriorityList x:Name="OutputCalls" Margin="0,12,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <CheckBox x:Name="MicLocked" Content="Lock the default microphone" Click="OnLock"/>
+                    <ui:PriorityList x:Name="Mic" Margin="0,8,0,0"/>
+                    <CheckBox x:Name="MicFollows" Content="Use the same microphone for calls"
+                              Click="OnFollows"/>
+                    <ui:PriorityList x:Name="MicCalls" Margin="0,12,0,0"/>
+                </StackPanel>
+            </Grid>
+            <CheckBox x:Name="PerDevice" Content="Remember a level for each microphone"
+                      Margin="0,12,0,0" Click="OnPerDevice"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

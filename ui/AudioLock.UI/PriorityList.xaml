@@ -1,0 +1,29 @@
+<UserControl x:Class="AudioLock.UI.PriorityList"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock x:Name="Heading" FontWeight="SemiBold" Margin="0,0,0,8"/>
+        <ListBox x:Name="Rows" MinHeight="72" AllowDrop="True" Drop="OnDrop"
+                 PreviewMouseLeftButtonDown="OnMouseDown" PreviewMouseMove="OnMouseMove"
+                 PreviewKeyDown="OnKey" HorizontalContentAlignment="Stretch">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <DockPanel Opacity="{Binding Opacity}">
+                        <TextBlock DockPanel.Dock="Left" Style="{StaticResource Glyph}"
+                                   Text="{Binding Glyph}" Margin="0,0,12,0"/>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding Note}" Style="{StaticResource Quiet}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <WrapPanel Margin="0,8,0,0">
+            <Button Content="Add device" Click="OnAdd" Margin="0,0,8,8"/>
+            <Button Content="Up" Click="OnUp" Margin="0,0,8,8"/>
+            <Button Content="Down" Click="OnDown" Margin="0,0,8,8"/>
+            <Button Content="Remove" Click="OnRemove" Margin="0,0,8,8"/>
+        </WrapPanel>
+    </StackPanel>
+</UserControl>

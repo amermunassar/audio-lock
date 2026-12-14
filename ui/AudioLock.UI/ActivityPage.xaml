@@ -1,0 +1,42 @@
+<UserControl x:Class="AudioLock.UI.ActivityPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="0,0,16,0">
+        <TextBlock DockPanel.Dock="Top" Text="Activity log" FontSize="24" FontWeight="SemiBold"
+                   Margin="0,0,0,12"/>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+            <ComboBox x:Name="Filter" Width="140" SelectedIndex="0" SelectionChanged="OnFilter"
+                      AutomationProperties.Name="Show">
+                <ComboBoxItem Tag="">All</ComboBoxItem>
+                <ComboBoxItem Tag="mic">Mic</ComboBoxItem>
+                <ComboBoxItem Tag="device">Devices</ComboBoxItem>
+                <ComboBoxItem Tag="app">Apps</ComboBoxItem>
+            </ComboBox>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Copy" Click="OnCopy" Margin="8,0,0,0"/>
+                <Button Content="Export" Click="OnExport" Margin="8,0,0,0"/>
+                <Button Content="Clear" Click="OnClear" Margin="8,0,0,0"/>
+            </StackPanel>
+        </DockPanel>
+        <Grid>
+            <ListView x:Name="Rows" SelectionMode="Extended" AutomationProperties.Name="Activity log">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Time" Width="130"
+                                        DisplayMemberBinding="{Binding Time}"/>
+                        <GridViewColumn Header="What" Width="200"
+                                        DisplayMemberBinding="{Binding What}"/>
+                        <GridViewColumn Header="From" Width="110"
+                                        DisplayMemberBinding="{Binding From}"/>
+                        <GridViewColumn Header="To" Width="110"
+                                        DisplayMemberBinding="{Binding To}"/>
+                        <GridViewColumn Header="Action" Width="130"
+                                        DisplayMemberBinding="{Binding Action}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+            <TextBlock x:Name="Empty" Style="{StaticResource Quiet}" HorizontalAlignment="Center"
+                       VerticalAlignment="Center" Text="Nothing has been changed yet."/>
+        </Grid>
+    </DockPanel>
+</UserControl>

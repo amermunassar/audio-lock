@@ -12,6 +12,8 @@ pub enum Page {
     Settings,
     Activity,
     FirstRun,
+    /// The old settings file was unreadable.
+    FirstRunAfterError,
 }
 
 impl Page {
@@ -21,6 +23,7 @@ impl Page {
             Self::Settings => "settings",
             Self::Activity => "activity",
             Self::FirstRun => "firstRun",
+            Self::FirstRunAfterError => "firstRunAfterError",
         }
     }
 }
@@ -75,6 +78,42 @@ mod tests {
         assert_eq!(read(forever).unwrap(), FromUi::Command { command });
         assert_eq!(read(r#"{"type":"activity"}"#).unwrap(), FromUi::Activity);
         assert!(read(r#"{"type":"format disk"}"#).is_err());
+    }
+
+    /// One of each shape the windows build by hand.
+    #[test]
+    fn every_kind_of_command_is_understood() {
+        for command in [
+            r#"{"cmd":"setMicLevel","device":null,"level":0.8}"#,
+            r#"{"cmd":"setMicLock","device":null,"on":true}"#,
+            r#"{"cmd":"setMicMode","mode":"aggressive"}"#,
+            r#"{"cmd":"setMicOptions","lockMute":true,"followDefault":null,"levelPerDevice":null}"#,
+            r#"{"cmd":"selectDevice","flow":"output","id":"a"}"#,
+            r#"{"cmd":"setDeviceLock","flow":"mic","on":false}"#,
+            r#"{"cmd":"setPriority","flow":"mic","communications":true,"ids":["a","b"]}"#,
+            r#"{"cmd":"setCommunicationsFollows","flow":"output","on":false}"#,
+            r#"{"cmd":"setAppVolume","app":"a","volume":0.5}"#,
+            r#"{"cmd":"setAppLock","app":"a","on":true}"#,
+            r#"{"cmd":"setAppMode","app":"a","mode":"normal"}"#,
+            r#"{"cmd":"setAppDevices","app":"a","devices":"all"}"#,
+            r#"{"cmd":"setAppDevices","app":"a","devices":["out"]}"#,
+            r#"{"cmd":"addAppRule","matches":{"exePath":"C:\\a.exe","exeName":"a.exe"},"name":"a","volume":1}"#,
+            r#"{"cmd":"setIgnoredApps","apps":["obs64.exe"]}"#,
+            r#"{"cmd":"resume"}"#,
+            r#"{"cmd":"firstRun","output":true,"mic":true,"micLevel":false}"#,
+            r#"{"cmd":"setGeneral","general":{"startWithWindows":true,"hideIconWhenUnlocked":false}}"#,
+            r#"{"cmd":"setNotifications","level":"daily"}"#,
+            r#"{"cmd":"setAdvanced","advanced":{"maxReverts":5,"deviceSettleMs":1500}}"#,
+            r#"{"cmd":"importSettings","json":"{}"}"#,
+            r#"{"cmd":"reset"}"#,
+        ] {
+            let line = format!(r#"{{"type":"command","command":{command}}}"#);
+            let read = serde_json::from_str::<FromUi>(&line);
+            assert!(
+                matches!(read, Ok(FromUi::Command { .. })),
+                "{line}: {read:?}"
+            );
+        }
     }
 
     #[test]
